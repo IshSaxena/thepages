@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Update Circuit prices",
+      "type": "shell",
+      "command": "node js/fetch-prices.mjs",
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "always", "focus": false, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
+
+
