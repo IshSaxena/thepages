@@ -87,3 +87,29 @@ document.querySelectorAll('.circuit-tab').forEach(tab => {
 // Run the router once on load
 route();
 
+// ═══ LIGHT / DARK TOGGLE ═══
+(function () {
+  const root = document.documentElement;
+  const saved = (() => { try { return localStorage.getItem('theme'); } catch (e) { return null; } })();
+  // First visit: follow the reader's device setting. After that: their own choice.
+  const start = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  root.setAttribute('data-theme', start);
+
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+  const btn = document.createElement('button');
+  btn.className = 'theme-toggle';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Switch between light and dark mode');
+  btn.innerHTML = '<span class="sun">☀</span><span class="moon">☾</span>';
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+  const links = nav.querySelector('.nav-links');
+  // keep links + toggle together on the right side of the nav
+  const right = document.createElement('div');
+  right.style.cssText = 'display:flex;align-items:center;';
+  links.replaceWith(right); right.appendChild(links); right.appendChild(btn);
+})();

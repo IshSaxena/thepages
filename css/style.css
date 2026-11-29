@@ -1646,3 +1646,106 @@ footer {
   .sector-read { font-size: 1.25rem; }
   .metric-value { font-size: 1.7rem; }
 }
+
+/* ============================================================
+   LIGHT MODE  —  paste at the very bottom of style.css
+   Dark stays the default. Everything below only applies when
+   <html data-theme="light"> is set by the toggle in script.js.
+   ============================================================ */
+
+/* 1. Swap the palette. Every page already reads from these. */
+:root[data-theme="light"] {
+  --navy:       #F6F2E8;   /* page background (was navy) */
+  --navy-mid:   #EDE6D6;   /* raised surfaces */
+  --navy-light: #DDE5F2;
+  --white:      #0A1628;   /* main text (was off-white) */
+  --cream:      #22304A;   /* article body text */
+  --muted:      #5B6677;
+  --gold:       #9A7415;   /* deeper gold so it stays readable on cream */
+  --gold-light: #7A5C0E;
+  --blue-mid:   #9DB6DB;
+  --border:     rgba(10,22,40,0.13);
+  --chart-up:   #1E8E54;
+  --chart-down: #C23B3B;
+  color-scheme: light;
+}
+
+/* 2. Smooth fade between modes */
+body, nav, .o-card, .stock-card, .feature-card, .tag, .tab, footer {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+/* 3. Spots that used hard-coded dark / white values */
+[data-theme="light"] nav { background: rgba(246,242,232,0.88) !important; } /* !important beats the scroll script */
+[data-theme="light"] body::after { opacity: 0.015; }
+[data-theme="light"] .tag { border-color: rgba(10,22,40,0.2); }
+[data-theme="light"] .o-card:hover,
+[data-theme="light"] .stock-card:hover { background: rgba(10,22,40,0.04); }
+[data-theme="light"] .o-card.featured::before {
+  background: linear-gradient(to bottom, transparent 20%, rgba(237,230,214,0.97) 100%);
+}
+[data-theme="light"] .feature-card,
+[data-theme="light"] .ticker-strip,
+[data-theme="light"] .hub-sec,
+[data-theme="light"] .about-r { background: rgba(10,22,40,0.03); }
+[data-theme="light"] .feature-card:hover { box-shadow: 0 24px 60px rgba(10,22,40,0.15); }
+[data-theme="light"] .hero-grid {
+  background-image:
+    linear-gradient(rgba(10,22,40,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,22,40,0.045) 1px, transparent 1px);
+}
+[data-theme="light"] .hero-ambient {
+  background:
+    radial-gradient(ellipse 55% 60% at 72% 55%, rgba(45,95,166,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 45% at 15% 80%, rgba(154,116,21,0.10) 0%, transparent 55%);
+}
+[data-theme="light"] .disc { color: rgba(10,22,40,0.4); }
+[data-theme="light"] .disc:hover { color: var(--white); }
+[data-theme="light"] .h-num { color: rgba(10,22,40,0.2); }
+[data-theme="light"] .f-copy { color: rgba(10,22,40,0.4); }
+[data-theme="light"] .scroll-top { background: rgba(246,242,232,0.9); border-color: rgba(10,22,40,0.2); }
+[data-theme="light"] .chart-readout { background: #fff; border-color: rgba(154,116,21,0.4); }
+[data-theme="light"] .metric-value.up,   [data-theme="light"] .stat dd.up   { color: #1E8E54; }
+[data-theme="light"] .metric-value.down, [data-theme="light"] .stat dd.down { color: #C23B3B; }
+[data-theme="light"] .stock-change.up   { background: rgba(30,142,84,0.1); }
+[data-theme="light"] .stock-change.down { background: rgba(194,59,59,0.1); }
+[data-theme="light"] .stock-note { color: var(--muted); }
+
+/* Gold buttons / active tabs keep dark text on gold */
+[data-theme="light"] .btn-gold,
+[data-theme="light"] .tab.active,
+[data-theme="light"] .range-btn.active { color: #fff; }
+[data-theme="light"] .tab.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+/* 4. The toggle itself (built by script.js, sits in the nav, top right) */
+.theme-toggle {
+  position: relative;
+  width: 52px; height: 28px;
+  margin-left: 2.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  cursor: pointer;
+  flex: 0 0 auto;
+  padding: 0;
+}
+[data-theme="light"] .theme-toggle { background: rgba(10,22,40,0.06); }
+.theme-toggle::before {            /* sliding knob */
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+[data-theme="light"] .theme-toggle::before { transform: translateX(24px); }
+.theme-toggle span {               /* ☾ / ☀ icons */
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 12px; line-height: 1; color: var(--muted); pointer-events: none;
+}
+.theme-toggle .moon { right: 8px; }
+.theme-toggle .sun  { left: 8px; }
+.theme-toggle:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+
+@media (max-width: 900px) { .theme-toggle { margin-left: 1rem; } }
