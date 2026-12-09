@@ -1978,3 +1978,32 @@ h1.hero-title em {
   .ol-row { grid-template-columns: 1fr; gap: 1.4rem; padding: 2rem 0; }
   .ol-media { aspect-ratio: 16 / 9; }
 }
+/* ============================================================
+   ARTICLE READING COMFORT — paste at the very bottom of style.css.
+   Wider column, slightly larger text, more air between paragraphs,
+   and readable links. Applies to every article page.
+   ============================================================ */
+.article-page {
+  max-width: 820px;
+  padding: 11rem 1.5rem 7rem;
+}
+.article-body {
+  font-size: 1.14rem;
+  line-height: 1.95;
+}
+.article-body p { margin-bottom: 1.9rem; }
+
+/* Links inside articles: gold instead of default browser blue */
+.article-body a {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.3s;
+}
+.article-body a:hover { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .article-page { padding: 8.5rem 1.4rem 5rem; }
+  .article-body { font-size: 1.06rem; }
+}
