@@ -113,3 +113,18 @@ route();
   right.style.cssText = 'display:flex;align-items:center;';
   links.replaceWith(right); right.appendChild(links); right.appendChild(btn);
 })();
+/* ---- Open the right sector tab when a link ends in #power, #semis, #defence ---- */
+(function () {
+  var id = window.location.hash.replace('#', '');
+  if (!id) return;
+  function openTab() {
+    var tab = document.querySelector('.tab[data-target="' + id + '"]');
+    if (tab) { tab.click(); return true; }
+    return false;
+  }
+  if (openTab()) return;
+  var tries = 0;
+  var timer = setInterval(function () {
+    if (openTab() || ++tries > 25) clearInterval(timer);
+  }, 150);
+})();
